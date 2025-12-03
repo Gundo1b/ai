@@ -82,7 +82,7 @@ export default function Advantages() {
                     <p className="text-slate-400 leading-relaxed">{advantage.description}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
