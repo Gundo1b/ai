@@ -1,4 +1,6 @@
-import { MessageSquare, Code2, Image, Video, Mic } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { MessageSquare, Code2, Image, Video, Mic, ArrowRight } from 'lucide-react';
 
 const features = [
   {
@@ -31,7 +33,64 @@ const features = [
     description: 'Speech synthesis and recognition for your projects in v2.0.',
     gradient: 'from-pink-500 to-cyan-500',
   },
+  {
+    icon: Code2,
+    title: 'Workflow Automation',
+    description: 'Chain multiple AI models together to automate complex tasks.',
+    gradient: 'from-blue-500 to-violet-500',
+  }
 ];
+
+const FeatureCard = ({ feature, index }) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const Icon = feature.icon;
+
+  const cardVariants = {
+    front: { rotateY: 0 },
+    back: { rotateY: 180 },
+  };
+
+  return (
+    <motion.div
+      className="relative w-full h-64"
+      onHoverStart={() => setIsFlipped(true)}
+      onHoverEnd={() => setIsFlipped(false)}
+      style={{ perspective: 1000 }}
+    >
+      <motion.div
+        className="absolute w-full h-full"
+        style={{ transformStyle: 'preserve-3d' }}
+        initial={false}
+        animate={isFlipped ? 'back' : 'front'}
+        variants={cardVariants}
+        transition={{ duration: 0.6 }}
+      >
+        {/* Front of the card */}
+        <div className="absolute w-full h-full p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl flex flex-col items-start justify-between" style={{ backfaceVisibility: 'hidden' }}>
+          <div>
+            <div className={`inline-flex p-3 bg-gradient-to-r ${feature.gradient} rounded-xl mb-4 shadow-lg`}>
+              <Icon className="w-6 h-6 text-white" />
+            </div>
+            <h3 className="text-xl font-semibold text-white mb-3">{feature.title}</h3>
+            <p className="text-slate-400 leading-relaxed">{feature.description}</p>
+          </div>
+          <div className="text-sm text-cyan-400 font-medium">Hover to learn more</div>
+        </div>
+
+        {/* Back of the card */}
+        <div className="absolute w-full h-full p-8 bg-slate-800 border border-cyan-500/50 rounded-2xl flex flex-col items-center justify-center text-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+          <h4 className="text-2xl font-bold text-white mb-4">Explore {feature.title}</h4>
+          <p className="text-slate-300 mb-6">Dive deeper into the capabilities of our AI-powered {feature.title.toLowerCase()}.</p>
+          <button className="group px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center gap-2">
+            Learn More
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 
 export default function Features() {
   return (
@@ -48,24 +107,10 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={index}
-                className="group relative p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20"
-              >
-                <div className={`inline-flex p-3 bg-gradient-to-r ${feature.gradient} rounded-xl mb-4 shadow-lg`}>
-                  <Icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{feature.title}</h3>
-                <p className="text-slate-400 leading-relaxed">{feature.description}</p>
-
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-500/0 via-blue-500/0 to-violet-500/0 group-hover:from-cyan-500/10 group-hover:via-blue-500/10 group-hover:to-violet-500/10 transition-all duration-300 pointer-events-none"></div>
-              </div>
-            );
-          })}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {features.map((feature, index) => (
+            <FeatureCard key={index} feature={feature} index={index} />
+          ))}
         </div>
 
         <div className="mt-16 p-8 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-violet-500/10 border border-cyan-500/20 rounded-2xl text-center">
