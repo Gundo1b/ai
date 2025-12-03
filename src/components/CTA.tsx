@@ -34,7 +34,7 @@ export default function CTA() {
             </div>
 
             <p className="mt-8 text-sm text-slate-400">
-              No credit card required • Instant access • Cancel anytime
+              No credit card required • Instant access • Cancel anytime.
             </p>
           </div>
 

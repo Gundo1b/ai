@@ -84,11 +84,10 @@ export default function Pricing() {
           {tiers.map((tier, index) => (
             <motion.div
               key={index}
-              className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-300 ${
-                tier.highlighted
+              className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-300 ${tier.highlighted
                   ? 'bg-gradient-to-b from-cyan-500/20 to-blue-500/20 border-2 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 scale-105'
                   : 'bg-white/5 border border-white/10 hover:border-cyan-500/30'
-              }`}
+                }`}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -110,7 +109,7 @@ export default function Pricing() {
                       <span className="text-slate-400">/month</span>
                     </>
                   ) : (
-                    <span className="text-4xl font-bold text-white">Custom</span>
+                    <span className="text-4xl font-bold text-white">Custom </span>
                   )}
                 </div>
               </div>
@@ -127,11 +126,10 @@ export default function Pricing() {
               </ul>
 
               <button
-                className={`w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all duration-300 ${
-                  tier.highlighted
+                className={`w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all duration-300 ${tier.highlighted
                     ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:shadow-lg hover:shadow-cyan-500/50'
                     : 'bg-white/10 text-white hover:bg-white/20 border border-white/20'
-                }`}
+                  }`}
               >
                 {tier.price ? 'Get Started' : 'Contact Sales'}
                 <ArrowRight className="w-4 h-4" />
