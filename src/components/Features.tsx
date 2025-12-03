@@ -2,7 +2,14 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquare, Code2, Image, Video, Mic, ArrowRight } from 'lucide-react';
 
-const features = [
+interface Feature {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  gradient: string;
+}
+
+const features: Feature[] = [
   {
     icon: MessageSquare,
     title: 'Chat Intelligence',
@@ -41,7 +48,7 @@ const features = [
   }
 ];
 
-const FeatureCard = ({ feature, index }) => {
+const FeatureCard = ({ feature }: { feature: Feature }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const Icon = feature.icon;
 
@@ -60,7 +67,7 @@ const FeatureCard = ({ feature, index }) => {
       <motion.div
         className="absolute w-full h-full"
         style={{ transformStyle: 'preserve-3d' }}
-        initial={false}
+        initial="front"
         animate={isFlipped ? 'back' : 'front'}
         variants={cardVariants}
         transition={{ duration: 0.6 }}
@@ -94,7 +101,13 @@ const FeatureCard = ({ feature, index }) => {
 
 export default function Features() {
   return (
-    <section className="relative py-24 px-6">
+    <motion.section
+      className="relative py-24 px-6"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -103,22 +116,27 @@ export default function Features() {
             </span>
           </h2>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            Access the best AI models through natural language commands like /chat, /code, /image, /video, and /audio
+            Unlock the power of AI with intuitive natural language commands: /chat, /code, /image, /video, and /audio.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <FeatureCard key={index} feature={feature} index={index} />
+            <FeatureCard key={index} feature={feature} />
           ))}
         </div>
 
         <div className="mt-16 p-8 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-violet-500/10 border border-cyan-500/20 rounded-2xl text-center">
-          <p className="text-lg text-slate-300">
-            <span className="font-semibold text-cyan-400">Adaptive Interface:</span> Consistent tone, style, and experience across all modes
-          </p>
+        <motion.p
+          className="text-lg text-slate-300"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+        >
+          <span className="font-semibold text-cyan-400">Adaptive Interface:</span> Consistent tone, style, and experience across all modes
+        </motion.p>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

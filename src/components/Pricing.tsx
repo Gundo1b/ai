@@ -1,6 +1,15 @@
 import { Check, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
-const tiers = [
+interface PricingTier {
+  name: string;
+  price: number | null;
+  target: string;
+  features: string[];
+  highlighted: boolean;
+}
+
+const tiers: PricingTier[] = [
   {
     name: 'Pro',
     price: 25,
@@ -52,7 +61,13 @@ const tiers = [
 
 export default function Pricing() {
   return (
-    <section className="relative py-24 px-6">
+    <motion.section
+      className="relative py-24 px-6"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -67,13 +82,17 @@ export default function Pricing() {
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {tiers.map((tier, index) => (
-            <div
+            <motion.div
               key={index}
               className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-300 ${
                 tier.highlighted
                   ? 'bg-gradient-to-b from-cyan-500/20 to-blue-500/20 border-2 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 scale-105'
                   : 'bg-white/5 border border-white/10 hover:border-cyan-500/30'
               }`}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               {tier.highlighted && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full text-sm font-semibold text-white">
@@ -117,7 +136,7 @@ export default function Pricing() {
                 {tier.price ? 'Get Started' : 'Contact Sales'}
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -127,6 +146,6 @@ export default function Pricing() {
           </p>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

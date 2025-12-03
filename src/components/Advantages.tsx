@@ -1,6 +1,13 @@
+import { motion } from 'framer-motion';
 import { Zap, Award, Smile, DollarSign, TrendingUp, Shield } from 'lucide-react';
 
-const advantages = [
+interface Advantage {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+}
+
+const advantages: Advantage[] = [
   {
     icon: Zap,
     title: 'Speed',
@@ -35,7 +42,13 @@ const advantages = [
 
 export default function Advantages() {
   return (
-    <section className="relative py-24 px-6 bg-gradient-to-b from-transparent via-slate-900/50 to-transparent">
+    <motion.section
+      className="relative py-24 px-6 bg-gradient-to-b from-transparent via-slate-900/50 to-transparent"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -52,9 +65,13 @@ export default function Advantages() {
           {advantages.map((advantage, index) => {
             const Icon = advantage.icon;
             return (
-              <div
+              <motion.div
                 key={index}
                 className="group relative p-6 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm border border-white/10 rounded-xl hover:border-cyan-500/50 transition-all duration-300"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 p-3 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-lg group-hover:from-cyan-500/30 group-hover:to-blue-500/30 transition-all duration-300">
@@ -65,11 +82,11 @@ export default function Advantages() {
                     <p className="text-slate-400 leading-relaxed">{advantage.description}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

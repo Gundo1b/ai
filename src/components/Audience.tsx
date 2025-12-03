@@ -1,6 +1,13 @@
 import { Palette, GraduationCap, Code, Rocket, Building2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
-const audiences = [
+interface AudienceItem {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+}
+
+const audiences: AudienceItem[] = [
   {
     icon: Palette,
     title: 'Creators & Designers',
@@ -30,7 +37,13 @@ const audiences = [
 
 export default function Audience() {
   return (
-    <section className="relative py-24 px-6">
+    <motion.section
+      className="relative py-24 px-6"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -47,9 +60,13 @@ export default function Audience() {
           {audiences.map((audience, index) => {
             const Icon = audience.icon;
             return (
-              <div
+              <motion.div
                 key={index}
                 className="group relative p-8 bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm border border-white/10 rounded-2xl hover:border-cyan-500/50 transition-all duration-300 overflow-hidden"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <div className="relative z-10">
                   <div className="inline-flex p-3 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300">
@@ -60,11 +77,11 @@ export default function Audience() {
                 </div>
 
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 via-blue-500/0 to-violet-500/0 group-hover:from-cyan-500/5 group-hover:via-blue-500/5 group-hover:to-violet-500/5 transition-all duration-300"></div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
