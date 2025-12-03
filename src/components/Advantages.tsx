@@ -57,7 +57,7 @@ export default function Advantages() {
             </span>
           </h2>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            Built for speed, quality, and simplicity. Everything you need, nothing you don't.
+            Built for speed,  quality, and simplicity. Everything you need, nothing you don't.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export default function Advantages() {
                     <p className="text-slate-400 leading-relaxed">{advantage.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
